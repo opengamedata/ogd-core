@@ -8,7 +8,7 @@
       "DocumentIDs" : ["TODO"],
       "PostItIDs" : ["TODO"],
       "Tools" : ["PARALLAX", "COLOR", "TEMPERATURE", "MAGNITUDE", "SPECTOGRAPH", "RADIO"],
-      "MagnitudeSettings" : ["ABSOLUTE", "RELATIVE"],
+      "MagnitudeSettings" : ["ABSOLUTE", "APPARENT"],
       "Wavelengths" : ["VISIBLE", "BLUE", "INFRARED"],
       "Elements" : ["HYDROGEN", "TODO : Fill in the rest"],
       "Categories" : ["APPARENT_MAGNITUDE", "LUMINOSITY_CLASS", "SPECTRAL_TYPE", "SPECTRAL_ELEMENTS"],
@@ -120,7 +120,7 @@
       },
       "magnitude_setting" : {
          "type" : "MagnitudeSettings",
-         "description" : "Whether the magnitude readout is currently set to absolute or relative"
+         "description" : "Whether the magnitude readout is currently set to absolute or apparent"
       },
       "selected_star" : {
          "type" : "Optional[Star]",
@@ -743,11 +743,11 @@
          }
       },
       "toggle_magnitude_mode": {
-         "description": "When the switches the mode of the magnitude tool between absolute and relative.",
+         "description": "When the switches the mode of the magnitude tool between absolute and apparent.",
          "event_data": {
             "new_mode" : {
                "type" : "MagnitudeSettings",
-               "description" : "Whether the player toggled the mode to ABSOLUTE or RELATIVE."
+               "description" : "Whether the player toggled the mode to ABSOLUTE or APPARENT."
             }
          }
       },
