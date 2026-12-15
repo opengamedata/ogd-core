@@ -855,6 +855,42 @@
             }
          }
       },
+      "set_decoder_letter": {
+         "description": "When the player sets the letter for one position of the decoder puzzle sequence.",
+         "event_data": {
+            "index" : {
+               "type" : "int",
+               "description" : "The index (0 to 4) of the position in the decoder sequence that the player set."
+            },
+            "letter" : {
+               "type" : "str",
+               "description" : "The single-character letter that was set at the given index."
+            },
+            "new_sequence" : {
+               "type" : "str",
+               "description" : "The full decoder sequence after the letter was set."
+            }
+         }
+      },
+      "submit_decoder_guess": {
+         "description": "When the player submits their guess for the decoder puzzle sequence.",
+         "event_data": {
+            "sequence" : {
+               "type" : "str",
+               "description" : "The decoder sequence that the player submitted."
+            }
+         }
+      },
+      "decoder_guess_accepted": {
+         "description": "When the player's submitted decoder guess is correct, and the submission is accepted.",
+         "event_data": {
+         }
+      },
+      "decoder_guess_rejected": {
+         "description": "When the player's submitted decoder guess is incorrect, and the submission is rejected.",
+         "event_data": {
+         }
+      },
       "new_document_received": {
          "description": "When the player receives a new document, such as a postcard, in the document board.",
          "event_data": {
