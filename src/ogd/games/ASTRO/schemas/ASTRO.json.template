@@ -207,6 +207,24 @@
             }
          }
       },
+      "level_start": {
+         "description": "When the player is moved into a new level.",
+         "event_data": {
+            "level_number" : {
+               "type" : "int",
+               "description" : "The number of the level that was started."
+            }
+         }
+      },
+      "level_complete": {
+         "description": "When the player completes a level.",
+         "event_data": {
+            "level_number" : {
+               "type" : "int",
+               "description" : "The number of the level that was completed."
+            }
+         }
+      },
       "cutscene_start": {
          "description": "When a game cutscene is triggered",
          "event_data": {
@@ -332,6 +350,21 @@
                "type" : "StarID",
                "description" : "The name of the star that was highlighted."
             }
+         }
+      },
+      "meteor_area_assigned": {
+         "description": "When a meteor area is assigned for the player to locate, analogous to a constellation being assigned.",
+         "event_data": {
+         }
+      },
+      "meteor_area_highlighted": {
+         "description": "When a meteor area is highlighted, typically because it was assigned to the player, but sometimes due to a mouse hover.",
+         "event_data": {
+         }
+      },
+      "meteor_area_unhighlighted": {
+         "description": "When a highlighted meteor area's highlight goes away.",
+         "event_data": {
          }
       },
       "hover_star": {
