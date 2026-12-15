@@ -274,7 +274,7 @@
             }
          }
       },
-      "dialogue_audio_start": {
+      "dialog_audio_start": {
          "description": "When an in-game dialog voiceover clip starts",
          "event_data": {
             "line_id" : {
@@ -291,7 +291,7 @@
             }
          }
       },
-      "dialogue_audio_end": {
+      "dialog_audio_end": {
          "description": "When an in-game dialog voiceover clip ends",
          "event_data": {
             "line_id" : {
@@ -321,7 +321,7 @@
             }
          }
       },
-      "skip_dialog_line": {
+      "click_skip_dialog_line": {
          "description": "When the player hits the key to skip the current dialog line",
          "event_data": {
             "line_id" : {
@@ -618,7 +618,7 @@
             }
          }
       },
-      "turn_reference_guide_page": {
+      "turn_reference_page": {
          "description": "When the player clicks to navigate to either the next or previous guide page.",
          "event_data": {
             "direction" : {
@@ -665,7 +665,7 @@
             }
          }
       },
-      "submit_star_identification": {
+      "click_submit_star_identification": {
          "description": "When the player clicks to submit their identification of a particular star.",
          "event_data": {
             "star_id" : {
@@ -1007,7 +1007,7 @@
             }
          }
       },
-      "new_postit_received": {
+      "postit_received": {
          "description": "When the player receives a new post-it in the document board.",
          "event_data": {
             "postit_id" : {
@@ -1029,7 +1029,7 @@
             }
          }
       },
-      "grab_postit": {
+      "grab_post_it": {
          "description": "When the player clicks to grab and move a post-it around the document board.",
          "event_data": {
             "postit_id" : {
@@ -1038,7 +1038,7 @@
             }
          }
       },
-      "place_postit": {
+      "place_post_it": {
          "description": "When the player clicks to release a post-it at a new position on the document board.",
          "event_data": {
             "postit_id" : {
@@ -1059,7 +1059,7 @@
             }
          }
       },
-      "postit_match_accepted": {
+      "post_it_match_accepted": {
          "description": "When the player has placed the post-it onto a document, and made a correct match.",
          "event_data": {
             "postit_id" : {
@@ -1068,7 +1068,7 @@
             }
          }
       },
-      "postit_match_rejected": {
+      "post_it_match_rejected": {
          "description": "When the player has placed the post-it onto a document, but it is not the right match for the post-it and the player gets a message indicating the match was incorrect. If the player put the post-it on the board, rather than on a document, there is no rejection.",
          "event_data": {
             "postit_id" : {
