@@ -8,7 +8,7 @@
       "DocumentIDs" : ["TODO"],
       "PostItIDs" : ["TODO"],
       "Tools" : ["PARALLAX", "COLOR", "TEMPERATURE", "MAGNITUDE", "SPECTOGRAPH", "RADIO"],
-      "MagnitudeSettings" : ["ABSOLUTE", "RELATIVE"],
+      "MagnitudeSettings" : ["ABSOLUTE", "APPARENT"],
       "Wavelengths" : ["VISIBLE", "BLUE", "INFRARED"],
       "Elements" : ["HYDROGEN", "TODO : Fill in the rest"],
       "Categories" : ["APPARENT_MAGNITUDE", "LUMINOSITY_CLASS", "SPECTRAL_TYPE", "SPECTRAL_ELEMENTS"],
@@ -120,7 +120,7 @@
       },
       "magnitude_setting" : {
          "type" : "MagnitudeSettings",
-         "description" : "Whether the magnitude readout is currently set to absolute or relative"
+         "description" : "Whether the magnitude readout is currently set to absolute or apparent"
       },
       "selected_star" : {
          "type" : "Optional[Star]",
@@ -179,6 +179,37 @@
          "event_data": {
          }
       },
+      "set_volume": {
+         "description": "When the player changes the volume of an audio bus, from the options menu.",
+         "event_data": {
+            "audio_bus" : {
+               "type" : "'MASTER' | 'VOICE' | 'MUSIC' | 'SFX'",
+               "description" : "The audio bus whose volume was changed."
+            },
+            "new_volume" : {
+               "type" : "float",
+               "description" : "The new volume level of the audio bus."
+            }
+         }
+      },
+      "toggle_fullscreen": {
+         "description": "When the player toggles fullscreen mode, from the options menu.",
+         "event_data": {
+            "toggled" : {
+               "type" : "'ON' | 'OFF'",
+               "description" : "Whether fullscreen mode was turned on or off."
+            }
+         }
+      },
+      "toggle_camera_drift": {
+         "description": "When the player toggles the camera drift setting, from the options menu.",
+         "event_data": {
+            "toggled" : {
+               "type" : "'ON' | 'OFF'",
+               "description" : "Whether camera drift was turned on or off."
+            }
+         }
+      },
       "pause_game": {
          "description": "When the player presses the spacebar or escape key to pause the game",
          "event_data": {
@@ -207,6 +238,24 @@
             }
          }
       },
+      "level_start": {
+         "description": "When the player is moved into a new level.",
+         "event_data": {
+            "level_number" : {
+               "type" : "int",
+               "description" : "The number of the level that was started."
+            }
+         }
+      },
+      "level_complete": {
+         "description": "When the player completes a level.",
+         "event_data": {
+            "level_number" : {
+               "type" : "int",
+               "description" : "The number of the level that was completed."
+            }
+         }
+      },
       "cutscene_start": {
          "description": "When a game cutscene is triggered",
          "event_data": {
@@ -225,7 +274,7 @@
             }
          }
       },
-      "dialogue_audio_start": {
+      "dialog_audio_start": {
          "description": "When an in-game dialog voiceover clip starts",
          "event_data": {
             "line_id" : {
@@ -242,7 +291,7 @@
             }
          }
       },
-      "dialogue_audio_end": {
+      "dialog_audio_end": {
          "description": "When an in-game dialog voiceover clip ends",
          "event_data": {
             "line_id" : {
@@ -272,7 +321,7 @@
             }
          }
       },
-      "skip_dialog_line": {
+      "click_skip_dialog_line": {
          "description": "When the player hits the key to skip the current dialog line",
          "event_data": {
             "line_id" : {
@@ -332,6 +381,21 @@
                "type" : "StarID",
                "description" : "The name of the star that was highlighted."
             }
+         }
+      },
+      "meteor_area_assigned": {
+         "description": "When a meteor area is assigned for the player to locate, analogous to a constellation being assigned.",
+         "event_data": {
+         }
+      },
+      "meteor_area_highlighted": {
+         "description": "When a meteor area is highlighted, typically because it was assigned to the player, but sometimes due to a mouse hover.",
+         "event_data": {
+         }
+      },
+      "meteor_area_unhighlighted": {
+         "description": "When a highlighted meteor area's highlight goes away.",
+         "event_data": {
          }
       },
       "hover_star": {
@@ -554,7 +618,7 @@
             }
          }
       },
-      "turn_reference_guide_page": {
+      "turn_reference_page": {
          "description": "When the player clicks to navigate to either the next or previous guide page.",
          "event_data": {
             "direction" : {
@@ -601,7 +665,7 @@
             }
          }
       },
-      "submit_star_identification": {
+      "click_submit_star_identification": {
          "description": "When the player clicks to submit their identification of a particular star.",
          "event_data": {
             "star_id" : {
@@ -679,11 +743,11 @@
          }
       },
       "toggle_magnitude_mode": {
-         "description": "When the switches the mode of the magnitude tool between absolute and relative.",
+         "description": "When the switches the mode of the magnitude tool between absolute and apparent.",
          "event_data": {
             "new_mode" : {
                "type" : "MagnitudeSettings",
-               "description" : "Whether the player toggled the mode to ABSOLUTE or RELATIVE."
+               "description" : "Whether the player toggled the mode to ABSOLUTE or APPARENT."
             }
          }
       },
@@ -855,6 +919,42 @@
             }
          }
       },
+      "set_decoder_letter": {
+         "description": "When the player sets the letter for one position of the decoder puzzle sequence.",
+         "event_data": {
+            "index" : {
+               "type" : "int",
+               "description" : "The index (0 to 4) of the position in the decoder sequence that the player set."
+            },
+            "letter" : {
+               "type" : "str",
+               "description" : "The single-character letter that was set at the given index."
+            },
+            "new_sequence" : {
+               "type" : "str",
+               "description" : "The full decoder sequence after the letter was set."
+            }
+         }
+      },
+      "submit_decoder_guess": {
+         "description": "When the player submits their guess for the decoder puzzle sequence.",
+         "event_data": {
+            "sequence" : {
+               "type" : "str",
+               "description" : "The decoder sequence that the player submitted."
+            }
+         }
+      },
+      "decoder_guess_accepted": {
+         "description": "When the player's submitted decoder guess is correct, and the submission is accepted.",
+         "event_data": {
+         }
+      },
+      "decoder_guess_rejected": {
+         "description": "When the player's submitted decoder guess is incorrect, and the submission is rejected.",
+         "event_data": {
+         }
+      },
       "new_document_received": {
          "description": "When the player receives a new document, such as a postcard, in the document board.",
          "event_data": {
@@ -907,7 +1007,7 @@
             }
          }
       },
-      "new_postit_received": {
+      "postit_received": {
          "description": "When the player receives a new post-it in the document board.",
          "event_data": {
             "postit_id" : {
@@ -929,7 +1029,7 @@
             }
          }
       },
-      "grab_postit": {
+      "grab_post_it": {
          "description": "When the player clicks to grab and move a post-it around the document board.",
          "event_data": {
             "postit_id" : {
@@ -938,7 +1038,7 @@
             }
          }
       },
-      "place_postit": {
+      "place_post_it": {
          "description": "When the player clicks to release a post-it at a new position on the document board.",
          "event_data": {
             "postit_id" : {
@@ -959,7 +1059,7 @@
             }
          }
       },
-      "postit_match_accepted": {
+      "post_it_match_accepted": {
          "description": "When the player has placed the post-it onto a document, and made a correct match.",
          "event_data": {
             "postit_id" : {
@@ -968,7 +1068,7 @@
             }
          }
       },
-      "postit_match_rejected": {
+      "post_it_match_rejected": {
          "description": "When the player has placed the post-it onto a document, but it is not the right match for the post-it and the player gets a message indicating the match was incorrect. If the player put the post-it on the board, rather than on a document, there is no rejection.",
          "event_data": {
             "postit_id" : {
