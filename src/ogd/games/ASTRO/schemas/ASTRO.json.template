@@ -179,6 +179,37 @@
          "event_data": {
          }
       },
+      "set_volume": {
+         "description": "When the player changes the volume of an audio bus, from the options menu.",
+         "event_data": {
+            "audio_bus" : {
+               "type" : "'MASTER' | 'VOICE' | 'MUSIC' | 'SFX'",
+               "description" : "The audio bus whose volume was changed."
+            },
+            "new_volume" : {
+               "type" : "float",
+               "description" : "The new volume level of the audio bus."
+            }
+         }
+      },
+      "toggle_fullscreen": {
+         "description": "When the player toggles fullscreen mode, from the options menu.",
+         "event_data": {
+            "toggled" : {
+               "type" : "'ON' | 'OFF'",
+               "description" : "Whether fullscreen mode was turned on or off."
+            }
+         }
+      },
+      "toggle_camera_drift": {
+         "description": "When the player toggles the camera drift setting, from the options menu.",
+         "event_data": {
+            "toggled" : {
+               "type" : "'ON' | 'OFF'",
+               "description" : "Whether camera drift was turned on or off."
+            }
+         }
+      },
       "pause_game": {
          "description": "When the player presses the spacebar or escape key to pause the game",
          "event_data": {
